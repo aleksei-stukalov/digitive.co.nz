@@ -1,0 +1,12 @@
+:root {
+  --clr-turquoise: #40e0d0;
+  --clr-orange: #ff8437;
+  --clr-coal: #191919;
+  --clr-snow: #ffffff;
+}
+
+body {
+  font-family: Georgia, 'Times New Roman', Times, serif;
+  color: var(--clr-snow);
+  background-color: var(--clr-coal);
+}
