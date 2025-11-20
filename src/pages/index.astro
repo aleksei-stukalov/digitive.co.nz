@@ -1,30 +1,124 @@
 ---
-import "../../src/styles/global.scss";
+import Skeleton from "../layouts/main.astro";
+
+import CatherineRender0 from "../assets/catherine-render-00.jpeg";
+import CatherineRender1 from "../assets/catherine-render-01.jpeg";
+import CatherineRender2 from "../assets/catherine-render-02.jpeg";
+import ModellingRender1 from "../assets/modelling-render-00.png";
+import ModellingRender2 from "../assets/modelling-render-01.png";
+// import TeTokiAnimation from "../assets/te-toki-animation.webm";
+import TePaeAnimation from "../assets/te-pae-animation.webm";
 ---
 
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
-    <meta name="generator" content={Astro.generator} />
-    <title>Astro</title>
-  </head>
-  <body>
-    <div class="container">
-      <h1>Gaurang Patel</h1>
-      <h2>+64 (22) 500 2758</h2>
+<Skeleton title="Digitive Home">
+  <main class="py-48 flex flex-col gap-48">
+    <div class="container mx-auto px-12">
+      <h1 class="text-5xl/tight">
+        At Digitive we craft<br />architectural renderings that<br />communicate
+        your intent.
+      </h1>
+      <!-- <a
+        href="/projects"
+        class="mt-8 py-3 px-7 block w-fit border-3 rounded-md font-bold text-lg transition-colors hover:bg-ebony hover:text-sand"
+        >Explore Our Work</a
+      > -->
     </div>
-  </body>
-</html>
 
-<style>
-  .container {
-    margin-inline: auto;
-    max-width: 64rem;
-  }
+    <section
+      id="catherine"
+      class="splide"
+      aria-label="Splide Basic HTML Example"
+    >
+      <p class="container px-12 mx-auto text-2xl font-medium mb-6">
+        Space visualization
+      </p>
+      <div class="splide__track">
+        <ul class="splide__list">
+          <li class="splide__slide">
+            <img
+              src={CatherineRender0.src}
+              alt=""
+              class="container mx-auto rounded-md aspect-video object-cover px-12"
+            />
+          </li>
+          <li class="splide__slide">
+            <img
+              src={CatherineRender1.src}
+              alt=""
+              class="container mx-auto rounded-md aspect-video object-cover px-12"
+            />
+          </li>
+          <li class="splide__slide">
+            <img
+              src={CatherineRender2.src}
+              alt=""
+              class="container mx-auto rounded-md aspect-video object-cover px-12"
+            />
+          </li>
+        </ul>
+      </div>
+    </section>
 
-  .container > h1 {
-    margin-top: 10rem;
-  }
-</style>
+    <section
+      id="modelling"
+      class="splide"
+      aria-label="Splide Basic HTML Example"
+    >
+      <p class="container mx-auto text-2xl font-medium mb-6 px-12">
+        Conceptual visualization
+      </p>
+      <div class="splide__track">
+        <ul class="splide__list">
+          <li class="splide__slide">
+            <img
+              src={ModellingRender1.src}
+              alt=""
+              class="container mx-auto rounded-md aspect-video object-cover px-12"
+            />
+          </li>
+          <li class="splide__slide">
+            <img
+              src={ModellingRender2.src}
+              alt=""
+              class="container mx-auto rounded-md aspect-video object-cover px-12"
+            />
+          </li>
+          <li class="splide__slide">
+            <video
+              controls
+              muted
+              class="container mx-auto rounded-md aspect-video object-cover px-12"
+            >
+              <source src={TePaeAnimation} type="video/webm" />
+            </video>
+          </li>
+          <!-- <li class="splide__slide">
+            <video
+              controls
+              muted
+              class="container mx-auto rounded-md aspect-video object-cover px-12"
+            >
+              <source src={TeTokiAnimation} type="video/webm" />
+            </video>
+          </li> -->
+        </ul>
+      </div>
+    </section>
+  </main>
+</Skeleton>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const spliders = ["#catherine", "#modelling", "#animation"];
+
+    spliders.forEach((splider) => {
+      console.log(splider);
+      const splide = new Splide(splider, {
+        type: "loop",
+        arrows: false,
+        pagination: false,
+      });
+      splide.mount();
+    });
+  });
+</script>
