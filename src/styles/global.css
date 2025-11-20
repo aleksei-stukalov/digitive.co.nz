@@ -1,0 +1,20 @@
+/* When ready add fonts locally and remove this code */
+@import url("https://fonts.googleapis.com/css2?family=Rethink+Sans:ital,wght@0,400..800;1,400..800&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --color-sand: #f3ede0;
+  --color-tan: #765c40;
+  --color-soup: #dec430;
+  --color-ebony: #2c1c00;
+
+  --font-rethink: "Rethink Sans", "sans-serif";
+
+  --breakpoint-xl: 80rem;
+  --breakpoint-2xl: 100rem;
+}
+
+a {
+  @apply hover:underline;
+}
