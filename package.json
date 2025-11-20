@@ -9,9 +9,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "astro": "^5.12.4"
-  },
-  "devDependencies": {
-    "sass-embedded": "^1.89.2"
+    "@tailwindcss/vite": "^4.1.17",
+    "astro": "^5.15.8",
+    "tailwindcss": "^4.1.17"
   }
 }
